@@ -1,0 +1,174 @@
+/* Import font dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* --- Gaya Umum dan Latar Belakang --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    
+    /* Background Gambar Sekolah */
+    background-image: url('school-bg.jpg'); /* Ganti 'school-bg.jpg' dengan nama file gambar Anda */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* Lapisan Overlay (opsional) */
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Membuat efek overlay agar teks lebih mudah dibaca */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Warna overlay hitam dengan transparansi 50% */
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    background-color: rgba(255, 255, 255, 0.9); /* Latar belakang semi-transparan */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+    text-align: center; /* Memusatkan semua konten di dalam kontainer */
+}
+
+/* --- Gaya Teks dan Judul --- */
+h1, h3 {
+    color: #444;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-top: 0;
+}
+
+/* --- Gaya Navigasi dan Tombol --- */
+nav {
+    margin-bottom: 25px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: inline-block;
+}
+
+nav li {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.notifikasi {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid;
+    font-weight: 600;
+}
+
+.notifikasi.sukses {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.notifikasi.gagal {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+/* --- Gaya Formulir dan Tabel (tidak berubah, tapi tetap disertakan) --- */
+form { padding: 20px 0; }
+fieldset { border: none; padding: 0; margin: 0; }
+p { margin-bottom: 20px; }
+label { display: block; margin-bottom: 8px; font-weight: 600; }
+input[type="text"], textarea, select {
+    width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;
+    box-sizing: border-box; font-size: 1rem; transition: border-color 0.3s ease;
+}
+input[type="text"]:focus, textarea:focus, select:focus {
+    border-color: #007bff; outline: none; box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+input[type="radio"] { margin-right: 5px; }
+input[type="submit"] {
+    background-color: #28a745; color: #fff; border: none; padding: 15px 25px;
+    border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+input[type="submit"]:hover { background-color: #218838; }
+table { width: 100%; border-collapse: collapse; margin-top: 25px; }
+table, th, td { border: 1px solid #e0e0e0; }
+th, td { padding: 12px; text-align: left; }
+th { background-color: #f8f9fa; font-weight: 600; }
+tr:nth-child(even) { background-color: #f9f9f9; }
+td a {
+    text-decoration: none; padding: 5px 10px; border-radius: 6px;
+    font-weight: 600; transition: background-color 0.3s ease;
+}
+td a.edit-btn { color: #fff; background-color: #ffc107; }
+td a.hapus-btn { color: #fff; background-color: #dc3545; }
+td a.edit-btn:hover { background-color: #e0a800; }
+td a.hapus-btn:hover { background-color: #c82333; }
+p.total-count {
+    text-align: right; font-size: 1.1rem; margin-top: 15px;
+    font-weight: 600; color: #555;
+}
+
+/* --- Media Queries untuk Responsif (tidak berubah) --- */
+@media (max-width: 600px) {
+    .container { padding: 20px; }
+    table, thead, tbody, th, td, tr { display: block; }
+    thead tr { position: absolute; top: -9999px; left: -9999px; }
+    tr { border: 1px solid #e0e0e0; margin-bottom: 10px; }
+    td {
+        border: none; border-bottom: 1px solid #eee; position: relative;
+        padding-left: 50%; text-align: right;
+    }
+    td:before {
+        position: absolute; top: 6px; left: 6px; width: 45%;
+        padding-right: 10px; white-space: nowrap; text-align: left; font-weight: 600;
+    }
+    td:nth-of-type(1):before { content: "No"; }
+    td:nth-of-type(2):before { content: "Nama"; }
+    td:nth-of-type(3):before { content: "Alamat"; }
+    td:nth-of-type(4):before { content: "Jenis Kelamin"; }
+    td:nth-of-type(5):before { content: "Agama"; }
+    td:nth-of-type(6):before { content: "Sekolah Asal"; }
+    td:nth-of-type(7):before { content: "Tindakan"; }
+}
